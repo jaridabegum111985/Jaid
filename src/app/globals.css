@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+:root {
+  --color-ink-navy: #101B2D;
+  --color-blueprint-teal: #1C6E66;
+  --color-brass: #B8863C;
+  --color-paper: #F3F4EF;
+  --color-slate: #2B2F36;
+  --color-signal-green: #3FA66B;
+}
+
+@theme inline {
+  --color-ink-navy: var(--color-ink-navy);
+  --color-blueprint-teal: var(--color-blueprint-teal);
+  --color-brass: var(--color-brass);
+  --color-paper: var(--color-paper);
+  --color-slate: var(--color-slate);
+  --color-signal-green: var(--color-signal-green);
+  --font-display: var(--font-space-grotesk), sans-serif;
+  --font-sans: var(--font-ibm-plex-sans), sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), monospace;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-slate);
+  font-family: var(--font-sans);
+}
+
+/* Blueprint structural lines */
+.blueprint-divider {
+  border-top: 1px solid var(--color-blueprint-teal);
+  opacity: 0.2;
+  position: relative;
+}
+
+.blueprint-divider::before,
+.blueprint-divider::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  width: 1px;
+  height: 8px;
+  background-color: var(--color-blueprint-teal);
+}
+
+.blueprint-divider::before {
+  left: 5%;
+}
+
+.blueprint-divider::after {
+  right: 5%;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
